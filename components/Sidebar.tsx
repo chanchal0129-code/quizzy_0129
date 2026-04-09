@@ -11,14 +11,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { HistoryList } from "./HistoryList";
 
-const mockHistory = [
-  "History of Ancient Rome",
-  "Basics of Quantum Physics",
-  "French Revolution Overview",
-  "Photosynthesis Explained",
-  "Machine Learning Basics",
-];
 
 export function Sidebar() {
   const { setTheme } = useTheme();
@@ -46,16 +40,7 @@ export function Sidebar() {
           <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4 flex items-center gap-2 px-2">
             <History className="w-3 h-3" /> History
           </h3>
-          <div className="space-y-1">
-            {mockHistory.map((item, i) => (
-              <div
-                key={i}
-                className="text-sm font-medium px-3 py-3 rounded-xl hover:bg-accent hover:text-accent-foreground cursor-pointer truncate transition-all duration-200 border border-transparent hover:border-border"
-              >
-                {item}
-              </div>
-            ))}
-          </div>
+          <HistoryList />
         </div>
       </ScrollArea>
 

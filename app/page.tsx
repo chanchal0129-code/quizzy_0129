@@ -55,6 +55,7 @@ export default function Home() {
     const fd = new FormData();
     fd.append("notes", notes);
     fd.append("mode", mode);
+    fd.append("topic", fileName ? fileName : notes.slice(0, 30) + "...");
     startTransition(() => generateContent(fd));
   };
 
